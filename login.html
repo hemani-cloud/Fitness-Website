@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Registration</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+   <style>
+ 
+.container {
+  display: flex;
+  min-height: 100vh;
+  flex-wrap: wrap;
+}
+
+.form-section {
+  flex: 1;
+  padding: 40px;
+ box-shadow: 5px 5px rgb(55, 50, 50);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+}
+
+.form-section h2 {
+  margin-bottom: 20px;
+  color: black;
+}
+
+form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.login-btn {
+  background-color: #ff4d4d;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #e63946;
+}
+
+.forgot {
+  display: block;
+  margin-top: 10px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
+.social-signup {
+  margin-top: 30px;
+}
+
+.social-signup p {
+  margin-bottom: 10px;
+}
+
+.icons i {
+  font-size: 1.5em;
+  margin-right: 15px;
+  color: #ff4d4d;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.icons i:hover {
+  transform: scale(1.2);
+}
+
+.create-account {
+  margin-top: 30px;
+  font-size: 0.95em;
+}
+
+.create-account a {
+  color: #ff4d4d;
+  text-decoration: none;
+}
+
+.image-section {
+  flex: 1;
+ 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.image-section img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.2);
+}
+.toast {
+  position: fixed;
+    width: 300px;
+    height: 500px;
+    left:10%;
+    text-align: center;
+  transform: translateX(-50%);
+  background-color: #a74828;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 5px;
+  font-size: 1em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 1000;
+}
+
+.toast.show {
+  opacity: 1;
+}
+ </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-section">
+      <h2>Register Free!</h2>
+      <form>
+        <input type="email" placeholder="Enter your e-mail" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit" class="login-btn">Login</button>
+        <a href="#" class="forgot">Forgot your password?</a>
+      </form>
+      <div id="toast" class="toast">Login Successfully!</div>
+      <div class="social-signup">
+        <p>--------Sign Up Using----------</p>
+        <div class="icons">
+          <i class="bi bi-google"></i>
+         <i class="bi bi-facebook"></i>
+          <i class="bi bi-instagram"></i>
+          <i class="bi bi-twitter"></i>
+        </div>
+    
+      </div>
+      <p class="create-account">
+        Don't have an account? <a href="Signup.html">Create New Account</a>
+      </p>
+    </div>
+    <div class="image-section">
+      <!-- Replace with your image URL -->
+      <img src="Images/Newwomanintheshop_com💋 (@newwomanintheshop) •… 3.png" alt="Fitness Motivation" />
+    </div>
+  </div>
+
+  <!-- Font Awesome for social icons -->
+ <script>
+  document.querySelector('.login-btn').addEventListener('click', function (e) {
+    e.preventDefault(); // Prevent form submission
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000); // Hide after 3 seconds
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <title>Fitness-Weightloss</title>
+    <style>
+         /* Base Reset */
+body {
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* Navbar Container */
+.navbar {
+    position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 30px;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+  flex-wrap: wrap;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+    margin-left:20px ;
+  width: 150px;
+  height: 150px;
+}
+
+.logo span {
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  text-align: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  width: 1800px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  gap:20px;
+  font-weight: 500;
+  font-size: 25px;
+  position: relative;
+}
+
+.nav-links a.active {
+  color: red;
+}
+
+.nav-links a:hover::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: red;
+}
+
+.search-container {
+  position: relative;
+  width: 400px;
+  margin: 30px auto;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 10px 40px 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  font-size: 16px;
+}
+
+.search-container i {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  pointer-events: none;
+}
+
+/* Responsive: Fix search bar to bottom on small screens */
+@media (max-width: 768px) {
+  .search-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    z-index: 1000;
+  }
+
+  .search-container input {
+    font-size: 14px;
+    padding: 10px 40px 10px 12px;
+  }
+}
+/* Icons */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+.nav-icons img{
+    width: 80px;
+    height: 80px;
+}
+.nav-icons i{
+  font-size: 30px;
+  font-weight: bolder;
+  cursor: pointer;
+}
+
+.profile {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    flex-basis: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+   .nav-icons {
+    flex-basis: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+}
+.profile-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-toggle {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.dropdown-list {
+  display: none;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-width: 200px;
+  z-index: 1000;
+}
+
+.dropdown-list a {
+  display: block;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: #333;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown-list a:hover {
+  background-color: #f0f0f0;
+}
+ .program-section {
+  display: flex;
+  position: relative;
+  gap: 30px;
+  padding: 40px 20px;
+   flex-wrap: wrap;
+}
+
+.sidebar-banner {
+  flex: 1;
+  min-width: 550px;
+  max-width: 300px;
+}
+
+.sidebar-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.subscription-grid {
+  display: grid;
+  width: 1500px;
+  grid-template-columns: repeat(4, 1fr); /* 3 cards per row */
+  gap: 25px;
+  padding: 40px 20px;
+ 
+}
+
+.subscription-card {
+  position: relative;
+  height: 450px;
+  width: 350px;
+  background: #fff;
+  border-radius: 12px;
+ box-shadow: 5px 5px rgb(151, 145, 145);
+  text-align: center;
+ 
+}
+
+.subscription-card img {
+  width: 350px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.subscription-card h3 {
+  font-size: 1.1rem;
+  color:black;
+  margin-bottom: 10px;
+  text-align: left;
+  margin-left: 30px;
+}
+
+.subscription-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 4px 0;
+  text-align: left;
+  margin-left: 30px;
+}
+
+.subscription-card .price {
+  color: red;
+  font-weight: bold;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.subscription-card button {
+  margin-top: 12px;
+  background-color:black;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Wishlist heart icon */
+.wishlist-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: red;
+  border-radius: 50%;
+  padding: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.wishlist-icon i {
+  color:white;
+  font-size: 16px;
+}  
+.image-wrapper {
+  margin-top: 20px;
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.image-wrapper img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+.filter{
+    border: none;
+    font-size: 20px;
+    background-color: none;
+    margin-bottom: 20px;
+}
+#filterToggle {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 8px 14px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+#filterPanel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #e53935;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 360px;
+  height: 1400px;
+  z-index: 1;
+}
+
+.hidden {
+  display: none;
+}
+
+.filter-group {
+  margin-bottom: 25px;
+  line-height: 2;
+}
+
+.filter-group h4 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.filter-group label {
+  display: block;
+  margin: 5px 0;
+  font-size: 0.9rem;
+}
+
+button[type="submit"] {
+  background-color: white;
+  color: #e53935;
+  border: none;
+  padding: 8px 14px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+ .site-footer {
+  background-color: #f1f1f1;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-bottom: 30px;
+}
+
+.footer-logo img {
+  width: 100px;
+  margin-bottom: 10px;
+}
+
+.footer-logo p {
+  font-weight: bold;
+  font-size: 2rem;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  color: #000;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin: 6px 0;
+  font-size: 1rem;
+}
+
+.contact p {
+  margin: 6px 0;
+  font-size: 0.9rem;
+}
+
+.social-icons {
+    margin: 30px;
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+ 
+}
+
+.social-icons i {
+  font-size: 18px;
+  color:black;
+  gap:20px;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 1rem;
+  border-bottom: 1px solid #ccc;
+  padding-top: 15px;
+}
+.profile-menu {
+  position: relative;
+  display: inline-block;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.profile-toggle {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.dropdown-list {
+  display: none;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-width: 200px;
+  z-index: 1000;
+}
+
+.dropdown-list a {
+  display: block;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: #333;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown-list a:hover {
+  background-color: #f0f0f0;
+}
+.notification-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+#notification-box {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 1000px;
+  background: #fff;
+  border: 1px solid #ccc;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 10px;
+  border-radius: 8px;
+  z-index: 100;
+  font-size: 14px;
+}
+
+.hidden {
+  display: none;
+}
+
+#bell-icon {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="Images/Gympossible _ Snapchat 1.png" alt="Fitness Gym Logo" />
+        </div>
+
+        <nav class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="Programs.html" class="active">Programs</a>
+            <a href="Tracking.html">Tracking</a>
+            <a href="Subscription.html">Subscriptions</a>
+            <a href="Blogs.html">Blogs</a>
+            <a href="Contact us.html">Contact us</a>
+        </nav>
+        <div class="nav-icons">  
+            <div class="profile-menu">
+                <button class="profile-toggle" onclick="toggleDropdown()"><img src="Images/Photo by Joey Nicotra.png" alt="Profile" class="icon profile" /></button>
+                    <div class="dropdown-list" id="dropdownList">
+                      <h1>My Account</h1><hr>
+                        <a href="Personal Information.html">Personal Information</a>
+                        <a href="Myprogram.html">My Program</a>
+                        <a href="Password Manager.html">Password Manager</a>
+                        <a href="Logout.html">Logout</a>
+                    </div>
+            </div>
+            <a href="Wishlist.html"><i class="bi bi-heart"></i></a>
+            
+            <div class="notification-wrapper">
+                <button id="bell-icon"><i class="bi bi-bell"></i></button>
+                <div id="notification-box" class="hidden">
+                    <h1>Program Notification Messages</h1>
+                    <p>1.New program Available</p>
+                    <p>New program Alert!</p>
+                    <p>"Advanced fitness/wellness Techniques" is now live. Start learning the latest in worldwide and user flows today.</p>
+                </div>
+            </div>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search programs..." />
+            <i class="fas fa-search"></i>
+        </div>   
+    </header>
+    <section class="program-section">     
+    <div class="image-wrapper">
+        <div id="filterPanel">
+        <form  id="filterForm">
+            <div class="filter-group">
+                <h4>Types of Program</h4>
+                <label><input type="radio" name="type" /> Weight loss</label>
+                <label><input type="radio" name="type" /> Muscle gain</label>
+                <label><input type="radio" name="type" /> Healthy Mindfulness</label>
+                <label><input type="radio" name="type" /> Endurance</label>
+                <label><input type="radio" name="type" /> General fitness</label>
+                <label><input type="radio" name="type" /> Strength training</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Program Type</h4>
+                <label><input type="radio" name="program" /> Daily workouts</label>
+                <label><input type="radio" name="program" /> Personal Trainings</label>
+                <label><input type="radio" name="program" /> Corporate wellness</label>
+                <label><input type="radio" name="program" /> Video Based session</label>
+                <label><input type="radio" name="program" /> Home workouts</label>
+            </div>
+            <div class="filter-group">
+                <h4>Duration</h4>
+                <label><input type="radio" name="duration" /> 7 Days</label>
+                <label><input type="radio" name="duration" /> 14 Days</label>
+                <label><input type="radio" name="duration" /> 30 Days</label>
+                <label><input type="radio" name="duration" /> 3 Month</label>
+                <label><input type="radio" name="duration" /> Ongoing</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Subscription Type</h4>
+                <label><input type="radio" name="subscription" /> Basic plan</label>
+                <label><input type="radio" name="subscription" /> Premium plan</label>
+                <label><input type="radio" name="subscription" /> Standard plan</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Ratings</h4>
+                <label><input type="radio" name="rating" /> 5 star</label>
+                <label><input type="radio" name="rating" /> 4 star & Above</label>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+        </div>
+    </div>
+<!-- Program Cards -->
+    <div id="programCards" class="subscription-grid">
+      <!-- Cards will appear here -->
+   
+        <section class="subscription-grid" id="programCards">
+        <div class="subscription-card">
+            <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+                <img src="Images/Top 5 Factors to Consider When Designing a Website… 8.png" alt="HIIT Fitness" />
+                <h3>Weight loss Program</h3>
+                <p>6 weeks</p>
+                <p>Daily 1-hour session</p>
+                <p class="price">Trainer:Thompson</p>
+                <p class="price">Rupees:₹2500/Month</p>
+                <a href="Subscription.html"><button>Subscribe</button></a>
+        </div>
+
+  <div class="subscription-card">
+    <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+    <img src="Images/Top 5 Factors to Consider When Designing a Website… 12.png" alt="HIIT Fitness" />
+    <h3>Weight loss program</h3>
+    <p>6 weeks</p>
+    <p>Daily 1-hour session</p>
+    <p class="price">Trainer:Thompson</p>
+    <p class="price">₹2500/Month</p>
+    <a href="Subscription.html"><button>Subscribe</button></a>
+  </div>
+  <div class="subscription-card">
+    <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+    <img src="Images/Top 5 Factors to Consider When Designing a Website… 13.png" alt="HIIT Fitness" />
+    <h3>Weight loss program</h3>
+    <p>6 weeks</p>
+    <p>Daily 1-hour session</p>
+    <p class="price">Trainer:Thompson</p>
+    <p class="price">₹2500/Month</p>
+   <a href="Subscription.html"><button>Subscribe</button></a>
+  </div>
+  <div class="subscription-card">
+    <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+    <img src="Images/personaltraining.png" alt="HIIT Fitness" />
+    <h3>Weight loss program</h3>
+    <p>6 weeks</p>
+    <p>Daily 1-hour session</p>
+    <p class="price">Trainer:Thompson</p>
+    <p class="price">₹2500/Month</p>
+    <button>Subscribe</button>
+  </div>
+  <div class="subscription-card">
+    <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+    <img src="Images/Top 5 Factors to Consider When Designing a Website… 14.png" alt="HIIT Fitness" />
+    <h3>Weight loss program</h3>
+    <p>6 weeks</p>
+    <p>Daily 1-hour session</p>
+    <p class="price">Trainer:Thompson</p>
+    <p class="price">₹2500/Month</p>
+    <a href="Subscription.html"><button>Subscribe</button></a>
+  </div>
+  <div class="subscription-card">
+    <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+    <img src="Images/Top 5 Factors to Consider When Designing a Website… 15.png" alt="HIIT Fitness" />
+     <h3>Weight loss program</h3>
+    <p>6 weeks</p>
+    <p>Daily 1-hour session</p>
+    <p class="price">Trainer:Thompson</p>
+    <p class="price">₹2500/Month</p>
+    <a href="Subscription.html"><button>Subscribe</button></a>
+  </div>
+  <div class="subscription-card">
+    <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+    <img src="Images/Top 5 Factors to Consider When Designing a Website… 16.png" alt="HIIT Fitness" />
+    <h3>Weight loss program</h3>
+    <p>6 weeks</p>
+    <p>Daily 1-hour session</p>
+    <p class="price">Trainer:Thompson</p>
+    <p class="price">₹2500/Month</p>
+    <a href="Subscription.html"><button>Subscribe</button></a>
+  </div>
+  <div class="subscription-card">
+    <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+    <img src="Images/Top 5 Factors to Consider When Designing a Website… 13.png" alt="HIIT Fitness" />
+    <h3>Weight loss program</h3>
+    <p>6 weeks</p>
+    <p>Daily 1-hour session</p>
+    <p class="price">Trainer:Thompson</p>
+    <p class="price">₹2500/Month</p>
+    <a href="Subscription.html"><button>Subscribe</button></a>
+  </div>
+  <div class="subscription-card">
+    <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+    <img src="Images/Top 5 Factors to Consider When Designing a Website… 16.png" alt="HIIT Fitness" />
+    <h3>Weightloss program</h3>
+    <p>6 weeks</p>
+    <p>Daily 1-hour session</p>
+    <p class="price">Trainer: Thompson</p>
+    <p class="price">₹2500/Month</p>
+    <a href="Subscription.html"><button>Subscribe</button></a>
+  </div>
+   <div class="subscription-card">
+    <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+    <img src="Images/Top 5 Factors to Consider When Designing a Website… 12.png" alt="HIIT Fitness" />
+    <h3>Weight loss program</h3>
+    <p>6 weeks</p>
+    <p>Daily 1-hour session</p>
+    <p class="price">Trainer:Thompson</p>
+    <p class="price">₹2500/Month</p>
+    <a href="Subscription.html"><button>Subscribe</button></a>
+  </div>
+   <div class="subscription-card">
+    <div class="wishlist-icon"><i class="bi bi-heart"></i></div>
+    <img src="Images/Top 5 Factors to Consider When Designing a Website… 13.png" alt="HIIT Fitness" />
+    <h3>Weight loss program</h3>
+    <p>6 weeks</p>
+    <p>Daily 1-hour session</p>
+    <p class="price">Trainer:Thompson</p>
+    <p class="price">₹2500/Month</p>
+    <a href="Subscription.html"><button>Subscribe</button></a>
+  </div>
+
+</section>
+ </div>
+  </section>
+<footer class="site-footer">
+  <div class="footer-grid">
+
+    <div class="footer-logo">
+      <img src="Images/Gympossible _ Snapchat 1.png" alt="Fitness Center Logo" />
+      
+    </div>
+
+    <div class="footer-column">
+      <h4>About Us</h4>
+      <ul>
+        <li>Who We Are</li>
+        <li>Our Mission</li>
+        <li>How It Works</li>
+        <li>Success</li>
+        <li>Courses</li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Quick Links</h4>
+      <ul>
+        <li>Browse</li>
+        <li>Packages</li>
+        <li>Categories</li>
+        <li>Support</li>
+        <li>Blog</li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Feature</h4>
+      <ul>
+        <li>HIIT</li>
+        <li>Strength Yoga</li>
+        <li>Cardio</li>
+        <li>Cycling</li>
+      </ul>
+    </div>
+
+    <div class="footer-column contact">
+      <h4>Contact & Social</h4>
+      <p>123 Salk Street, Chennai, TN</p>
+      <p>+91-7867890-688</p>
+      <p>Fitness@Fitnesscenter.com</p>
+     
+    </div>
+    <div class="footer-column">
+        <img src="Images/Gympossible _ Snapchat 2.png" style="width: 150px;">
+        <p style="font-weight: bold; font-size: 20px;">Follow Us On:</p>
+      <div class="social-icons">
+        <i class="bi bi-youtube"></i>
+        <i class="bi bi-google"></i>
+        <i class="bi bi-facebook"></i>
+        <i class="bi bi-twitter"></i>   
+      </div>
+    </div>    
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Fitness Center. All rights reserved.</p>
+    <p style="font-weight: bold;">Terms & Conditions | Privacy Policy</p>
+  </div>
+</footer>
+
+<script>
+  const toggleBtn = document.getElementById("filterToggle");
+  const filterPanel = document.getElementById("filterPanel");
+
+  toggleBtn.addEventListener("click", () => {
+    filterPanel.classList.toggle("hidden");
+  });
+
+
+   const form = document.getElementById("filterForm");
+const cardContainer = document.getElementById("programCards");
+
+     function toggleDropdown() {
+  const dropdown = document.getElementById("dropdownList");
+  dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Optional: Close dropdown when clicking outside
+document.addEventListener("click", function (event) {
+  const menu = document.querySelector(".profile-menu");
+  if (!menu.contains(event.target)) {
+    document.getElementById("dropdownList").style.display = "none";
+  }
+});
+
+
+const bellIcon = document.getElementById('bell-icon');
+const notificationBox = document.getElementById('notification-box');
+
+bellIcon.addEventListener('click', () => {
+  notificationBox.classList.toggle('hidden');
+});
+</script>
+</body>
+</html>

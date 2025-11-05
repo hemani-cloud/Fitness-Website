@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Sign Up</title>
+  <style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+
+  color: #fff;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+  flex-wrap: wrap;
+}
+
+.image-section {
+  flex: 1;
+  overflow: hidden;
+}
+
+.image-section img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+}
+
+.form-section {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-section h2 {
+  margin-bottom: 20px;
+  color: #ff4d4d;
+}
+
+form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 5px;
+  border:2px solid red;
+
+}
+
+.signup-btn {
+  background-color: #ff4d4d;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.signup-btn:hover {
+  background-color: #e63946;
+}
+
+.login-prompt {
+    color: #070707;
+  margin-top: 20px;
+  font-size: 0.95em;
+}
+
+.login-prompt a {
+  color: #070707;
+  text-decoration: none;
+}
+
+.toast {
+  position: fixed;
+    width: 300px;
+    height: 500px;
+    right:10%;
+    text-align: center;
+  transform: translateX(-50%);
+  background-color: #ef3608;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 5px;
+  font-size: 1em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 1000;
+}
+
+.toast.show {
+  opacity: 1;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="image-section">
+      <img src="Images/e2aeb1cf-dc08-4c01-bb68-0ed79d0a195d 1.png" alt="Gym Training" />
+    </div>
+    <div class="form-section">
+      <h2>Sign Up</h2>
+      <form id="signup-form">
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit" class="signup-btn">Sign Up</button>
+      </form>
+      <p class="login-prompt">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+      <div id="toast" class="toast">Sign Up Successfully!</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('signup-form').addEventListener('submit', function (e) {
+  e.preventDefault(); // Prevent actual form submission
+
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3000); // Hide after 3 seconds
+});
+  </script>
+</body>
+</html>
